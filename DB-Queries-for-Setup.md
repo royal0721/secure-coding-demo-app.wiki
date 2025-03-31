@@ -39,6 +39,21 @@ CREATE TABLE refreshTokens (
   FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
 );
 
+-- 建立 Post
+CREATE TABLE posts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+-- Post Sample 資料
+INSERT INTO posts (name) VALUES
+('第一篇貼文'),
+('第二篇貼文'),
+('Kika 寫的貼文'),
+('Dannnnn 好帥的筆記'),
+('感謝大家來看這篇！');
+
+
 -- 建立角色
 INSERT INTO roles (id, name) VALUES (1, 'user'), (2, 'admin');
 

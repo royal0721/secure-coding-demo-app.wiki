@@ -1,48 +1,48 @@
--- 建立 DB，使用 DB
-CREATE DATABASE user;
-USE user;
+`-- 建立 DB，使用 DB`
+`CREATE DATABASE user;`
+`USE user;`
 
--- 建立 Tables
-CREATE TABLE roles ( 
-        id INT AUTO_INCREMENT PRIMARY KEY, 
-        name VARCHAR(255) NOT NULL UNIQUE 
-);
-CREATE TABLE permissions ( 
-        id INT AUTO_INCREMENT PRIMARY KEY, 
-        name VARCHAR(255) NOT NULL UNIQUE 
-);
-CREATE TABLE role_permissions ( 
-        id INT AUTO_INCREMENT PRIMARY KEY, 
-        role_id INT NOT NULL, 
-        permission_id INT NOT NULL, 
-        FOREIGN KEY (role_id) REFERENCES roles(id), 
-        FOREIGN KEY (permission_id) REFERENCES permissions(id) 
-);
-CREATE TABLE users ( 
-         id INT AUTO_INCREMENT PRIMARY KEY, 
-         username VARCHAR(255) NOT NULL UNIQUE, 
-         password VARCHAR(255) NOT NULL, 
-         role_id INT NOT NULL, 
-         FOREIGN KEY (role_id) REFERENCES roles(id) 
-);
+`-- 建立 Tables`
+`CREATE TABLE roles ( `
+        `id INT AUTO_INCREMENT PRIMARY KEY, `
+        `name VARCHAR(255) NOT NULL UNIQUE `
+`);`
+`CREATE TABLE permissions ( `
+        `id INT AUTO_INCREMENT PRIMARY KEY, `
+        `name VARCHAR(255) NOT NULL UNIQUE `
+`);`
+`CREATE TABLE role_permissions ( `
+        `id INT AUTO_INCREMENT PRIMARY KEY, `
+        `role_id INT NOT NULL, `
+        `permission_id INT NOT NULL, `
+        `FOREIGN KEY (role_id) REFERENCES roles(id), `
+        `FOREIGN KEY (permission_id) REFERENCES permissions(id) `
+`);`
+`CREATE TABLE users ( `
+         `id INT AUTO_INCREMENT PRIMARY KEY, `
+         `username VARCHAR(255) NOT NULL UNIQUE, `
+         `password VARCHAR(255) NOT NULL, `
+         `role_id INT NOT NULL, `
+         `FOREIGN KEY (role_id) REFERENCES roles(id) `
+`);`
 
--- 建立角色
-INSERT INTO roles (id, name) VALUES (1, 'user'), (2, 'admin');
+`-- 建立角色`
+`INSERT INTO roles (id, name) VALUES (1, 'user'), (2, 'admin');`
 
--- 建立權限
-INSERT INTO permissions (id, name) VALUES
-(1, 'read_post'),
-(2, 'create_post'),
-(3, 'update_post'),
-(4, 'delete_post');
+`-- 建立權限`
+`INSERT INTO permissions (id, name) VALUES`
+`(1, 'read_post'),`
+`(2, 'create_post'),`
+`(3, 'update_post'),`
+`(4, 'delete_post');`
 
--- 綁定 admin 擁有全部權限
-INSERT INTO role_permissions (role_id, permission_id) VALUES
-(2, 1),
-(2, 2),
-(2, 3),
-(2, 4);
+`-- 綁定 admin 擁有全部權限`
+`INSERT INTO role_permissions (role_id, permission_id) VALUES`
+`(2, 1),`
+`(2, 2),`
+`(2, 3),`
+`(2, 4);`
 
--- 綁定 user 只有讀取權限
-INSERT INTO role_permissions (role_id, permission_id) VALUES
-(1, 1);
+`-- 綁定 user 只有讀取權限`
+`INSERT INTO role_permissions (role_id, permission_id) VALUES`
+`(1, 1);`

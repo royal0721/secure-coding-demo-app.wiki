@@ -1,4 +1,7 @@
 ```
+http {
+    # 其餘暫時省略
+    server_tokens off; # 記得加上這個關掉版本號
 server { 
     listen 80; # 監聽 80 埠，暫時使用 HTTP 
     # 提供靜態文件 
@@ -16,5 +19,5 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme; # 傳遞協議（http 或 https）
     } 
 }
-
+}
 ```

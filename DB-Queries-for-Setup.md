@@ -1,4 +1,5 @@
-```-- 建立 DB，使用 DB
+```
+-- 建立 DB，使用 DB
 CREATE DATABASE user;
 USE user;
 

@@ -27,6 +27,18 @@ CREATE TABLE users (
          FOREIGN KEY (role_id) REFERENCES roles(id) 
 );
 
+-- 建立 refreshTokens Table
+CREATE TABLE refreshTokens (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  token VARCHAR(255) NOT NULL UNIQUE,
+  userId INT NOT NULL,
+  expiryDate DATETIME NOT NULL,
+  isRevoked BOOLEAN DEFAULT FALSE,
+  createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+  FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
+);
+
 -- 建立角色
 INSERT INTO roles (id, name) VALUES (1, 'user'), (2, 'admin');
 
@@ -47,4 +59,5 @@ INSERT INTO role_permissions (role_id, permission_id) VALUES
 -- 綁定 user 只有讀取權限
 INSERT INTO role_permissions (role_id, permission_id) VALUES
 (1, 1);
+
 ```

@@ -2,7 +2,7 @@
 
 For readers:
 
-Before proceeding, make sure to set up your environment files. Be sure to replace the example values with the ones used in your own application — don’t just copy and paste them directly. Thank you!
+Before proceeding, make sure to set up your environment files. Be sure to replace the example values with the ones used in your own application — **don’t just copy and paste them directly**. Thank you!
 
 ## .env.development
 

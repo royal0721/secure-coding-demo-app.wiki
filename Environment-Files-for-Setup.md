@@ -1,8 +1,8 @@
 # Environment files
 
-For readers:
+給讀者的一段提醒：
 
-Before proceeding, make sure to set up your environment files. Be sure to replace the example values with the ones used in your own application — **don’t just copy and paste them directly**. Thank you!
+在繼續之前，請先設定好你的環境變數檔案（environment files）。記得將範例中的值替換為你自己專案實際使用的設定，請不要直接複製貼上。謝謝！
 
 ## .env.development
 
